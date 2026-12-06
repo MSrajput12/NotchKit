@@ -43,12 +43,17 @@ struct LauncherView: View {
     }
 
     private func load() {
-        let folders = ["/Applications", "/System/Applications", "/System/Applications/Utilities", NSHomeDirectory() + "/Applications"]
-        apps = folders.flatMap { folder in
-            (try? FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: folder), includingPropertiesForKeys: nil)) ?? []
+        let folders: [String] = ["/Applications", "/System/Applications", "/System/Applications/Utilities", NSHomeDirectory() + "/Applications"]
+        var found: [URL] = []
+        for folder in folders {
+            let url = URL(fileURLWithPath: folder)
+            let items = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? []
+            found.append(contentsOf: items)
         }
-        .filter { $0.pathExtension == "app" }
-        .sorted { $0.lastPathComponent.localizedCaseInsensitiveCompare($1.lastPathComponent) == .orderedAscending }
+        let appsOnly: [URL] = found.filter { $0.pathExtension == "app" }
+        apps = appsOnly.sorted { (a: URL, b: URL) -> Bool in
+            a.lastPathComponent.localizedCaseInsensitiveCompare(b.lastPathComponent) == .orderedAscending
+        }
     }
 
     private func launch(_ url: URL) { NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) }
