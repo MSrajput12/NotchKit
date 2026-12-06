@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>NotchKit</string>
+<key>CFBundleIdentifier</key><string>com.notchkit.app</string>
+<key>CFBundleName</key><string>NotchKit</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundleIconName</key><string>AppIcon</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSCameraUsageDescription</key><string>NotchKit shows a live mirror preview while the Mirror tab is open.</string>
+<key>NSMicrophoneUsageDescription</key><string>NotchKit shows a microphone level meter when you choose to test it.</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>NotchKit shows your upcoming events.</string>
+<key>NSRemindersFullAccessUsageDescription</key><string>NotchKit shows, creates and completes your reminders.</string>
+<key>NSAppleEventsUsageDescription</key><string>NotchKit reads and controls playback in Music and Spotify.</string>
+</dict></plist>
